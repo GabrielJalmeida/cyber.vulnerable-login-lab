@@ -1,126 +1,126 @@
 <div align="center">
 
-<img src="docs/assets/banner.jpg" alt="Cyber Lab — Vulnerable Login Lab: autenticação sob investigação" width="100%">
+<img src="docs/assets/banner.jpg" alt="Cyber Lab — Vulnerable Login Lab: authentication under investigation" width="100%">
 
 # Cyber Lab — Vulnerable Login Lab
 
-**Laboratório educacional de autenticação web, análise de evidências e controles defensivos.**
+**Educational laboratory for web authentication, evidence analysis, and defensive controls.**
 
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-3.0.3%20%2F%203.1.3-222222?style=for-the-badge&logo=flask&logoColor=white)
 ![Pytest](https://img.shields.io/badge/Pytest-8.3.3%20%2F%209.1.1-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
 ![Kali Linux](https://img.shields.io/badge/Kali_Linux-Lab-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)
-![Status](https://img.shields.io/badge/status-laborat%C3%B3rio%20educacional-17663A?style=for-the-badge)
+![Status](https://img.shields.io/badge/status-educational%20lab-17663A?style=for-the-badge)
 
-[Visão geral](#visão-geral) · [Demonstração](#demonstração) · [Começar](#começar) · [Versões](#as-duas-versões) · [Evidências](#atividades-e-evidências) · [Testes](#testes) · [Limitações](#segurança-e-limitações)
+[Overview](#overview) · [Demonstration](#demonstration) · [Getting started](#getting-started) · [Versions](#the-two-versions) · [Evidence](#activities-and-evidence) · [Tests](#tests) · [Limitations](#security-and-limitations)
 
 </div>
 
 > [!CAUTION]
-> **Uso exclusivamente educacional e autorizado.** A pasta `vulnerable/` contém uma aplicação intencionalmente vulnerável e não deve ser exposta à Internet. Execute testes ativos somente em máquinas próprias ou alvos com autorização explícita. Use contas e listas sintéticas; nunca reutilize credenciais pessoais, acadêmicas ou profissionais.
+> **Educational and authorized use only.** The `vulnerable/` folder contains an intentionally vulnerable application and must not be exposed to the Internet. Run active tests only on your own machines or targets with explicit authorization. Use synthetic accounts and lists; never reuse personal, academic, or professional credentials.
 
 > [!NOTE]
-> Projeto acadêmico independente de Gabriel Almeida, desenvolvido no contexto de estudos de cibersegurança e de uma atividade da DIO. **Não é um sistema oficial da DIO, não possui integração com a plataforma e não representa endosso ou afiliação.**
+> Independent academic project by Gabriel Almeida, developed in the context of cybersecurity studies and a DIO activity. **It is not an official DIO system, has no integration with the platform, and does not represent endorsement or affiliation.**
 
-## Sumário
+## Table of contents
 
-- [Visão geral](#visão-geral)
-- [Demonstração](#demonstração)
-- [As duas versões](#as-duas-versões)
-- [Tecnologias](#tecnologias)
-- [Começar](#começar)
-- [Atividades e evidências](#atividades-e-evidências)
-- [Arquitetura e ambiente](#arquitetura-e-ambiente)
-- [Testes](#testes)
-- [Estrutura do projeto](#estrutura-do-projeto)
-- [Segurança e limitações](#segurança-e-limitações)
-- [Documentação complementar](#documentação-complementar)
+- [Overview](#overview)
+- [Demonstration](#demonstration)
+- [The two versions](#the-two-versions)
+- [Technologies](#technologies)
+- [Getting started](#getting-started)
+- [Activities and evidence](#activities-and-evidence)
+- [Architecture and environment](#architecture-and-environment)
+- [Tests](#tests)
+- [Project structure](#project-structure)
+- [Security and limitations](#security-and-limitations)
+- [Additional documentation](#additional-documentation)
 - [Roadmap](#roadmap)
-- [Licença e autor](#licença-e-autor)
+- [License and author](#license-and-author)
 
 ---
 
-## Visão geral
+## Overview
 
-O **Cyber Lab — Vulnerable Login Lab** reúne exercícios para compreender respostas de autenticação, tentativas repetidas de login, análise de requisições HTTP e documentação de resultados reproduzíveis. Também registra exercícios de conectividade e autenticação em serviços FTP e SMB de um ambiente virtual autorizado.
+The **Cyber Lab — Vulnerable Login Lab** brings together exercises to understand authentication responses, repeated login attempts, HTTP request analysis, and documentation of reproducible results. It also records connectivity and authentication exercises on FTP and SMB services in an authorized virtual environment.
 
-O cenário web foi adaptado para uma aplicação Flask própria porque o DVWA não funcionou no ambiente utilizado. Portanto, os registros web deste projeto são de um **formulário Flask autoral**, não de uma execução do DVWA.
+The web scenario was adapted to an original Flask application because DVWA did not work in the environment used. Therefore, the web records in this project are from an **original Flask form**, not from a DVWA run.
 
-O repositório mantém duas aplicações separadas: uma linha de base didática vulnerável e uma versão `hardened` com controles defensivos testáveis. Elas têm dependências, configurações e testes independentes.
+The repository maintains two separate applications: a didactic vulnerable baseline and a `hardened` version with testable defensive controls. They have independent dependencies, configurations, and tests.
 
-## Demonstração
+## Demonstration
 
-As imagens abaixo são capturas históricas dos exercícios realizados localmente; não são demonstrações online nem capturas da nova interface `hardened`.
+The images below are historical captures of the exercises performed locally; they are not online demonstrations or captures of the new `hardened` interface.
 
 <p align="center">
-  <img src="images/web/01-tela-login.png" alt="Interface histórica da aplicação Flask vulnerável usada no laboratório" width="32%">
-  <img src="images/web/04-resultado-medusa.png" alt="Captura histórica do resultado do teste controlado com Medusa" width="32%">
-  <img src="images/web/06-validacao-login-sucesso.png" alt="Validação histórica do login demonstrativo na aplicação Flask" width="32%">
+  <img src="images/web/01-tela-login.png" alt="Historical interface of the vulnerable Flask application used in the laboratory" width="32%">
+  <img src="images/web/04-resultado-medusa.png" alt="Historical capture of the result of the controlled test with Medusa" width="32%">
+  <img src="images/web/06-validacao-login-sucesso.png" alt="Historical validation of the demonstration login in the Flask application" width="32%">
 </p>
 
-**Galerias de evidências:** [Web — Flask e Medusa](images/web/) · [FTP](images/ftp/) · [SMB](images/smb/) · [Desenvolvimento e linha de base](images/desenvolvimento/)
+**Evidence galleries:** [Web — Flask and Medusa](images/web/) · [FTP](images/ftp/) · [SMB](images/smb/) · [Development and baseline](images/desenvolvimento/)
 
-## As duas versões
+## The two versions
 
-| Versão | Objetivo | Estado e comportamento |
+| Version | Objective | Status and behavior |
 |---|---|---|
-| [`vulnerable/`](vulnerable/) | Linha de base para exercícios autorizados de autenticação | Flask 3.0.3; não limita tentativas. Mantém os marcadores didáticos `LOGIN_OK`/`LOGIN_FAILED` e usa HTTP `200` para ambos os resultados. **Não é segura e não deve ser exposta à Internet.** |
-| [`hardened/`](hardened/) | Comparar uma implementação com controles defensivos | Flask 3.1.3; Argon2id, CSRF, sessão temporária, headers defensivos, limites de entrada e rate limiting em memória. Interface tech/gamer neon com formulário em formato de cadeado. |
+| [`vulnerable/`](vulnerable/) | Baseline for authorized authentication exercises | Flask 3.0.3; does not limit attempts. Keeps the didactic markers `LOGIN_OK`/`LOGIN_FAILED` and uses HTTP `200` for both results. **It is not secure and must not be exposed to the Internet.** |
+| [`hardened/`](hardened/) | Compare an implementation with defensive controls | Flask 3.1.3; Argon2id, CSRF, temporary session, defensive headers, input limits, and in-memory rate limiting. Neon tech/gamer interface with a padlock-shaped form. |
 
-### Controles implementados em `hardened/`
+### Controls implemented in `hardened/`
 
-- **Senhas:** hash Argon2id (`m=19456 KiB`, `t=2`, `p=1`) por `argon2-cffi`.
-- **Tentativas repetidas:** até cinco submissões por IP em uma janela de 60 segundos; a partir da sexta tentativa, a aplicação retorna `429` e bloqueia por 60 segundos.
-- **Formulários:** proteção CSRF no login e logout.
-- **Sessão:** cookie assinado, `HttpOnly`, `SameSite=Lax` e expiração de 15 minutos. `Secure` fica desativado para o laboratório local em HTTP.
-- **Respostas e navegador:** tratamento controlado de configuração inválida, headers defensivos, limite de tamanho de requisição/campos e `Cache-Control: no-store`.
-- **Configuração:** `setup_lab.py` gera o hash e uma chave de sessão aleatória, gravando a configuração local em `.env`.
+- **Passwords:** Argon2id hash (`m=19456 KiB`, `t=2`, `p=1`) via `argon2-cffi`.
+- **Repeated attempts:** up to five submissions per IP in a 60-second window; from the sixth attempt onward, the application returns `429` and blocks for 60 seconds.
+- **Forms:** CSRF protection on login and logout.
+- **Session:** signed cookie, `HttpOnly`, `SameSite=Lax`, and 15-minute expiration. `Secure` is disabled for the local HTTP laboratory.
+- **Responses and browser:** controlled handling of invalid configuration, defensive headers, request/field size limits, and `Cache-Control: no-store`.
+- **Configuration:** `setup_lab.py` generates the hash and a random session key, writing the local configuration to `.env`.
 
-Esses controles reduzem riscos nos cenários cobertos, mas **não tornam a aplicação invulnerável nem pronta para produção**. Consulte [`hardened/README.md`](hardened/README.md) para política, execução e limitações.
+These controls reduce risks in the covered scenarios, but **do not make the application invulnerable or production-ready**. See [`hardened/README.md`](hardened/README.md) for policy, execution, and limitations.
 
-## Tecnologias
+## Technologies
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=python,flask,linux,git&perline=4" alt="Python, Flask, Linux e Git">
+  <img src="https://skillicons.dev/icons?i=python,flask,linux,git&perline=4" alt="Python, Flask, Linux, and Git">
 </p>
 
-| Tecnologia/ferramenta | Uso |
+| Technology/tool | Use |
 |---|---|
-| Python, Flask, Jinja2, HTML e CSS | Aplicações web e interfaces do laboratório |
-| pytest | Testes automatizados separados por versão |
-| Flask-WTF | Proteção CSRF na versão `hardened` |
-| argon2-cffi | Hash de senha Argon2id na versão `hardened` |
-| python-dotenv | Leitura de configuração local por `.env` na versão `hardened` |
-| Kali Linux e Medusa | Exercícios controlados de autenticação em alvos próprios/autorizados |
-| Nmap | Identificação de portas e serviços no ambiente isolado |
-| enum4linux e smbclient | Consulta e validação no cenário SMB |
-| Oracle VirtualBox | Máquinas virtuais e redes isoladas de laboratório |
-| Git e GitHub | Versionamento e documentação |
+| Python, Flask, Jinja2, HTML, and CSS | Web applications and laboratory interfaces |
+| pytest | Automated tests separated by version |
+| Flask-WTF | CSRF protection in the `hardened` version |
+| argon2-cffi | Argon2id password hash in the `hardened` version |
+| python-dotenv | Reading local configuration from `.env` in the `hardened` version |
+| Kali Linux and Medusa | Controlled authentication exercises on your own/authorized targets |
+| Nmap | Identification of ports and services in the isolated environment |
+| enum4linux and smbclient | Querying and validation in the SMB scenario |
+| Oracle VirtualBox | Virtual machines and isolated laboratory networks |
+| Git and GitHub | Version control and documentation |
 
-As dependências Python são separadas: `vulnerable/requirements.txt` atende à linha de base; `hardened/requirements.txt` atende à implementação com controles defensivos.
+The Python dependencies are separate: `vulnerable/requirements.txt` serves the baseline; `hardened/requirements.txt` serves the implementation with defensive controls.
 
-## Começar
+## Getting started
 
-### Pré-requisitos
+### Prerequisites
 
-- Python 3.10 ou superior (a versão efetivamente instalada e as dependências resolvidas podem variar por ambiente).
-- Windows, CMD/PowerShell ou terminal compatível.
-- Para reproduzir os exercícios de rede: VirtualBox, Kali Linux, ferramentas necessárias e uma rede Host-Only/Internal Network devidamente configurada.
-- Máquinas próprias e autorização explícita para qualquer teste ativo.
+- Python 3.10 or higher (the version actually installed and the resolved dependencies may vary by environment).
+- Windows, CMD/PowerShell, or a compatible terminal.
+- To reproduce the network exercises: VirtualBox, Kali Linux, the necessary tools, and a properly configured Host-Only/Internal Network.
+- Your own machines and explicit authorization for any active test.
 
 > [!IMPORTANT]
-> Os endereços IP documentados nas evidências são históricos, não configurações atuais garantidas. Antes de executar exercícios de rede, confirme a identidade do alvo, o endereço, a porta, os adaptadores virtuais e o escopo. Não use Bridged Adapter para expor deliberadamente serviços vulneráveis.
+> The IP addresses documented in the evidence are historical, not guaranteed current configurations. Before running network exercises, confirm the target identity, address, port, virtual adapters, and scope. Do not use a Bridged Adapter to deliberately expose vulnerable services.
 
-### 1. Clonar o repositório
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/GabrielJalmeida/cyber.vulnerable-login-lab.git
 cd cyber.vulnerable-login-lab
 ```
 
-### 2. Executar a versão `hardened` (recomendada para a demonstração final)
+### 2. Run the `hardened` version (recommended for the final demonstration)
 
-No Windows, no CMD ou PowerShell:
+On Windows, in CMD or PowerShell:
 
 ```bat
 cd hardened
@@ -131,15 +131,15 @@ py -m venv .venv
 .venv\Scripts\python.exe run.py
 ```
 
-O assistente `setup_lab.py` solicitará um nome de usuário de demonstração e uma senha exclusiva do laboratório, pedirá confirmação e gerará um hash Argon2id e uma chave de sessão aleatória em `.env`. A senha em texto claro não é gravada. O script não sobrescreve um `.env` existente.
+The `setup_lab.py` wizard will ask for a demonstration username and a laboratory-exclusive password, ask for confirmation, and generate an Argon2id hash and a random session key in `.env`. The plain-text password is not saved. The script does not overwrite an existing `.env`.
 
-Abra `http://127.0.0.1:5001`. O servidor faz bind somente em `127.0.0.1`, com `debug=False`. Não publique nem exponha essa aplicação à Internet como se fosse um sistema de autenticação pronto para produção.
+Open `http://127.0.0.1:5001`. The server binds only to `127.0.0.1`, with `debug=False`. Do not publish or expose this application to the Internet as if it were a production-ready authentication system.
 
-**Proteja o arquivo `hardened/.env`: nunca o versione nem compartilhe.** O modelo seguro de configuração é [`hardened/.env.example`](hardened/.env.example); seus placeholders não são credenciais utilizáveis.
+**Protect the `hardened/.env` file: never version or share it.** The safe configuration template is [`hardened/.env.example`](hardened/.env.example); its placeholders are not usable credentials.
 
-### 3. Executar a versão `vulnerable` (somente para o exercício isolado)
+### 3. Run the `vulnerable` version (only for the isolated exercise)
 
-A partir da raiz do repositório, crie um ambiente separado e instale apenas as dependências desta versão:
+From the repository root, create a separate environment and install only this version's dependencies:
 
 ```bat
 py -m venv venv
@@ -148,76 +148,76 @@ venv\Scripts\python.exe -m pytest -q vulnerable\tests
 venv\Scripts\python.exe vulnerable\app.py
 ```
 
-Por padrão, a aplicação usa `127.0.0.1:5000`. Acesse `http://127.0.0.1:5000`. O cenário web histórico a partir do Kali usou uma rede Host-Only; caso reproduza esse exercício, confirme o IP privado atual e consulte [`vulnerable/README.md`](vulnerable/README.md). Não use `0.0.0.0` ou uma interface pública.
+By default, the application uses `127.0.0.1:5000`. Go to `http://127.0.0.1:5000`. The historical web scenario from Kali used a Host-Only network; if you reproduce that exercise, confirm the current private IP and see [`vulnerable/README.md`](vulnerable/README.md). Do not use `0.0.0.0` or a public interface.
 
-A versão `vulnerable` não tem rate limiting e retorna HTTP `200` tanto para sucesso quanto para falha, distinguindo os resultados pelo corpo da resposta. Isso faz parte da demonstração didática, não é uma recomendação para aplicações reais.
+The `vulnerable` version has no rate limiting and returns HTTP `200` for both success and failure, distinguishing the results by the response body. This is part of the didactic demonstration, not a recommendation for real applications.
 
-## Atividades e evidências
+## Activities and evidence
 
-Os exercícios foram registrados nas capturas existentes nas pastas `images/`. A tabela resume o escopo e não afirma que os testes de rede foram repetidos durante a última atualização da documentação.
+The exercises were recorded in the existing captures in the `images/` folders. The table summarizes the scope and does not claim that the network tests were repeated during the last documentation update.
 
-| Cenário | Atividade registrada | Evidências |
+| Scenario | Recorded activity | Evidence |
 |---|---|---|
-| Web — Flask autoral | Inspeção no DevTools, requisição `POST /login`, teste controlado com Medusa e validação pelo formulário. O DVWA não foi executado neste ambiente. | [Galeria web](images/web/) |
-| Atividade 1 — FTP | Conectividade, identificação de `21/tcp`, teste com Medusa e validação posterior de autenticação no serviço FTP. | [Galeria FTP](images/ftp/) |
-| Atividade 3 — SMB | Portas 139/445, enumeração com `enum4linux`, teste controlado e validação com `smbclient`. | [Galeria SMB](images/smb/) |
-| Versão hardened | Autenticação local com controles de segurança, testes automatizados e interface neon de cadeado. | [Código e testes](hardened/) |
+| Web — original Flask | DevTools inspection, `POST /login` request, controlled test with Medusa, and validation through the form. DVWA was not run in this environment. | [Web gallery](images/web/) |
+| Activity 1 — FTP | Connectivity, identification of `21/tcp`, test with Medusa, and later authentication validation on the FTP service. | [FTP gallery](images/ftp/) |
+| Activity 3 — SMB | Ports 139/445, enumeration with `enum4linux`, controlled test, and validation with `smbclient`. | [SMB gallery](images/smb/) |
+| Hardened version | Local authentication with security controls, automated tests, and neon padlock interface. | [Code and tests](hardened/) |
 
-As capturas representam somente o resultado visível no momento em que foram produzidas. Uma autenticação bem-sucedida em FTP/SMB demonstra acesso ao serviço com a conta testada; não prova, por si só, execução de shell ou controle administrativo do sistema operacional. O uso das opções `-U` e `-P` não comprova password spraying sem examinar a ordem efetiva das tentativas.
+The captures represent only the result visible at the moment they were produced. A successful FTP/SMB authentication demonstrates access to the service with the tested account; it does not prove, by itself, shell execution or administrative control of the operating system. The use of the `-U` and `-P` options does not prove password spraying without examining the actual order of the attempts.
 
-Para procedimentos complementares, consulte [`docs/guia-de-reproducao.md`](docs/guia-de-reproducao.md) e [`docs/diario-do-laboratorio.md`](docs/diario-do-laboratorio.md). Confira as instruções e os endereços antes de reproduzir registros históricos.
+For complementary procedures, see [`docs/guia-de-reproducao.md`](docs/guia-de-reproducao.md) and [`docs/diario-do-laboratorio.md`](docs/diario-do-laboratorio.md). Check the instructions and addresses before reproducing historical records.
 
-## Arquitetura e ambiente
+## Architecture and environment
 
-Os cenários web, FTP e SMB foram conduzidos em redes virtuais distintas. Não presuma que os endereços históricos estão ativos simultaneamente:
+The web, FTP, and SMB scenarios were conducted on distinct virtual networks. Do not assume that the historical addresses are active simultaneously:
 
 ```mermaid
 flowchart LR
-    Kali[Kali Linux] -->|HTTP local/Host-Only| Web[Flask: vulnerable ou hardened]
-    Web --> Auth[Verificação de autenticação]
-    Auth --> Logs[Eventos locais sem senha submetida]
-    Kali -->|Somente alvo autorizado| FTP[Serviço FTP de laboratório]
-    Kali -->|Somente alvo autorizado| SMB[Serviço SMB de laboratório]
+    Kali[Kali Linux] -->|Local/Host-Only HTTP| Web[Flask: vulnerable or hardened]
+    Web --> Auth[Authentication check]
+    Auth --> Logs[Local events without submitted password]
+    Kali -->|Authorized target only| FTP[Laboratory FTP service]
+    Kali -->|Authorized target only| SMB[Laboratory SMB service]
 ```
 
-Os endereços registrados anteriormente incluíram `192.168.219.1`/`192.168.219.10` no cenário web e `192.168.56.101`/`192.168.56.102` nos cenários FTP/SMB. Esses valores são referências históricas; valide IPs, serviços e adaptadores na configuração atual antes de usar qualquer comando. A identificação de `vsftpd 2.3.4` pelo banner, isoladamente, não comprova que o binário contém a backdoor associada à CVE-2011-2523; veja a [referência NVD](https://nvd.nist.gov/vuln/detail/CVE-2011-2523).
+The previously recorded addresses included `192.168.219.1`/`192.168.219.10` in the web scenario and `192.168.56.101`/`192.168.56.102` in the FTP/SMB scenarios. These values are historical references; validate IPs, services, and adapters in the current configuration before using any command. Identifying `vsftpd 2.3.4` from the banner alone does not prove that the binary contains the backdoor associated with CVE-2011-2523; see the [NVD reference](https://nvd.nist.gov/vuln/detail/CVE-2011-2523).
 
-## Testes
+## Tests
 
-Execute as suítes separadamente para evitar misturar dependências e objetivos das duas aplicações.
+Run the suites separately to avoid mixing the two applications' dependencies and objectives.
 
-**Linha de base vulnerável** — a suíte existente cobre carregamento da página, credenciais válidas/inválidas, usuário inválido e campos ausentes:
+**Vulnerable baseline** — the existing suite covers page loading, valid/invalid credentials, invalid user, and missing fields:
 
 ```bat
 venv\Scripts\python.exe -m pytest -q vulnerable\tests
 ```
 
-**Versão hardened** — dentro de `hardened/`, com suas dependências instaladas:
+**Hardened version** — inside `hardened/`, with its dependencies installed:
 
 ```bat
 .venv\Scripts\python.exe -m pytest -q
 ```
 
-**Últimos resultados locais informados durante o desenvolvimento (26/10/2026):** a suíte `hardened` passou com `15 passed in 0.65s` no Windows usando Python 3.14.6. A linha de base `vulnerable` teve uma execução registrada anteriormente com cinco testes passando. Esses são registros de execução local, não resultados de CI nem garantia para todos os sistemas.
+**Latest local results reported during development (26/10/2026):** the `hardened` suite passed with `15 passed in 0.65s` on Windows using Python 3.14.6. The `vulnerable` baseline had a previously recorded run with five tests passing. These are local run records, not CI results or a guarantee for all systems.
 
-A suíte `hardened` inclui cenários para autenticação, configuração/hash inválido, CSRF, sessão, rate limiting, recuperação e headers. O teste do rate limit usa relógio controlado para não depender de espera real de 60 segundos.
+The `hardened` suite includes scenarios for authentication, invalid configuration/hash, CSRF, session, rate limiting, recovery, and headers. The rate limit test uses a controlled clock so it does not depend on actually waiting 60 seconds.
 
-## Estrutura do projeto
+## Project structure
 
 ```text
 cyber.vulnerable-login-lab/
 ├── README.md
 ├── .gitignore
-├── vulnerable/                       # Linha de base Flask intencionalmente vulnerável
+├── vulnerable/                       # Intentionally vulnerable Flask baseline
 │   ├── README.md
 │   ├── app.py
 │   ├── requirements.txt
 │   ├── templates/login.html
 │   ├── static/style.css
 │   └── tests/test_app.py
-├── hardened/                         # Aplicação local com controles defensivos
+├── hardened/                         # Local application with defensive controls
 │   ├── README.md
-│   ├── .env.example                  # Apenas placeholders, sem segredos reais
+│   ├── .env.example                  # Placeholders only, no real secrets
 │   ├── .gitignore
 │   ├── requirements.txt
 │   ├── run.py
@@ -240,47 +240,47 @@ cyber.vulnerable-login-lab/
 │   ├── web/
 │   ├── ftp/
 │   └── smb/
-└── wordlists/                        # Listas curtas para fins didáticos
+└── wordlists/                        # Short lists for didactic purposes
 ```
 
-## Segurança e limitações
+## Security and limitations
 
-- `vulnerable/` é deliberadamente frágil e serve somente como alvo de estudo isolado.
-- `hardened/` é um laboratório didático, não uma aplicação auditada, certificada ou pronta para produção.
-- O rate limiter fica em memória, é por IP, perde estado ao reiniciar e não coordena múltiplos processos/workers. Usuários atrás do mesmo IP compartilham o limite; origens diferentes não compartilham o contador.
-- A sessão é assinada no cookie do Flask, sem armazenamento de sessão no servidor; um cookie roubado não pode ser revogado individualmente antes de expirar. A expiração curta reduz, mas não elimina, esse risco.
-- O servidor local usa HTTP; o cookie `Secure` está desativado nesse modo. HTTPS real é necessário para ativá-lo em uma implantação protegida.
-- Não há MFA, persistência de contas, recuperação de senha, monitoramento centralizado ou proteção distribuída contra abuso.
-- Headers, CSRF, hash Argon2id e testes são camadas de defesa; sua presença não prova ausência de vulnerabilidades.
-- Nunca versione `.env`, credenciais reais, cookies, tokens, logs brutos ou listas temporárias. Revogue/rotacione qualquer segredo real exposto e avalie o histórico Git.
-- Não há autorização para testar serviços de terceiros. Timeout, conexão recusada ou banner de versão não provam, sozinhos, bloqueio ou vulnerabilidade específica.
+- `vulnerable/` is deliberately fragile and serves only as an isolated study target.
+- `hardened/` is a didactic laboratory, not an audited, certified, or production-ready application.
+- The rate limiter is in memory, is per IP, loses state on restart, and does not coordinate multiple processes/workers. Users behind the same IP share the limit; different origins do not share the counter.
+- The session is signed in the Flask cookie, with no server-side session storage; a stolen cookie cannot be individually revoked before it expires. The short expiration reduces, but does not eliminate, this risk.
+- The local server uses HTTP; the `Secure` cookie is disabled in this mode. Real HTTPS is required to enable it in a protected deployment.
+- There is no MFA, account persistence, password recovery, centralized monitoring, or distributed abuse protection.
+- Headers, CSRF, Argon2id hash, and tests are defense layers; their presence does not prove the absence of vulnerabilities.
+- Never version `.env`, real credentials, cookies, tokens, raw logs, or temporary lists. Revoke/rotate any real exposed secret and assess the Git history.
+- There is no authorization to test third-party services. Timeout, connection refused, or a version banner do not prove, on their own, blocking or a specific vulnerability.
 
-Referências principais: [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) · [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/) · [NIST SSDF](https://csrc.nist.gov/pubs/sp/800/218/final).
+Main references: [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) · [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/) · [NIST SSDF](https://csrc.nist.gov/pubs/sp/800/218/final).
 
-## Documentação complementar
+## Additional documentation
 
-- [`vulnerable/README.md`](vulnerable/README.md) — execução e limitações da linha de base vulnerável.
-- [`hardened/README.md`](hardened/README.md) — configuração, execução, rate limit, hashing e limitações da versão reforçada.
-- [`docs/diario-do-laboratorio.md`](docs/diario-do-laboratorio.md) — histórico do desenvolvimento e do exercício web.
-- [`docs/guia-de-reproducao.md`](docs/guia-de-reproducao.md) — passos históricos para reproduzir o laboratório.
-- [`docs/seguranca-e-limitacoes.md`](docs/seguranca-e-limitacoes.md) — riscos, controles e limites documentados.
+- [`vulnerable/README.md`](vulnerable/README.md) — execution and limitations of the vulnerable baseline.
+- [`hardened/README.md`](hardened/README.md) — configuration, execution, rate limit, hashing, and limitations of the hardened version.
+- [`docs/diario-do-laboratorio.md`](docs/diario-do-laboratorio.md) — history of the development and the web exercise.
+- [`docs/guia-de-reproducao.md`](docs/guia-de-reproducao.md) — historical steps to reproduce the laboratory.
+- [`docs/seguranca-e-limitacoes.md`](docs/seguranca-e-limitacoes.md) — documented risks, controls, and limits.
 
 ## Roadmap
 
-- [x] Preservar a linha de base vulnerável e seus testes.
-- [x] Documentar a adaptação do cenário web para Flask autoral.
-- [x] Registrar evidências dos exercícios web, FTP e SMB.
-- [x] Implementar a versão `hardened` separada, com Argon2id, CSRF, sessão, headers e rate limiting.
-- [x] Criar testes automatizados para os principais controles implementados.
-- [x] Atualizar a interface `hardened` para o tema tech/gamer neon com cadeado.
-- [ ] Reunir uma comparação final vulnerável vs. hardened com retestes padronizados e risco residual.
-- [ ] Rever e alinhar todos os guias complementares com o estado final do código.
-- [ ] Adicionar CI e auditoria de dependências/segredos quando apropriado.
+- [x] Preserve the vulnerable baseline and its tests.
+- [x] Document the adaptation of the web scenario to original Flask.
+- [x] Record evidence of the web, FTP, and SMB exercises.
+- [x] Implement the separate `hardened` version, with Argon2id, CSRF, session, headers, and rate limiting.
+- [x] Create automated tests for the main implemented controls.
+- [x] Update the `hardened` interface to the neon tech/gamer theme with a padlock.
+- [ ] Gather a final vulnerable vs. hardened comparison with standardized retests and residual risk.
+- [ ] Review and align all complementary guides with the final state of the code.
+- [ ] Add CI and dependency/secret auditing when appropriate.
 
-## Licença e autor
+## License and author
 
-Este projeto é uma atividade acadêmica independente. Não foi identificado um arquivo `LICENSE` no repositório; até que uma licença seja adicionada, não presuma que a publicação concede autorização geral de reutilização ou redistribuição.
+This project is an independent academic activity. No `LICENSE` file was identified in the repository; until a license is added, do not assume that publication grants general authorization for reuse or redistribution.
 
-**Gabriel Almeida** — [@GabrielJalmeida no GitHub](https://github.com/GabrielJalmeida)
+**Gabriel Almeida** — [@GabrielJalmeida on GitHub](https://github.com/GabrielJalmeida)
 
-Desenvolvido para fins educacionais, com foco em escopo autorizado, evidências reproduzíveis e descrição honesta do que foi implementado e testado.
+Developed for educational purposes, with a focus on authorized scope, reproducible evidence, and an honest description of what was implemented and tested.
